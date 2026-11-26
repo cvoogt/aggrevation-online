@@ -44,7 +44,7 @@ Positions are stored as data (`{ kind: 'track'|'home'|'base'|'center', index }`)
 ### Turn
 - A player rolls **one die** per turn.
 - If any legal move exists, the player **must** move. When there are several legal moves, the player picks one.
-- A **6 always rolls again**, with no limit. *(Open: does a 6 with no legal move still roll again? Assumed yes.)*
+- A **6 rolls again**, with no limit, but only if the 6 was used. A 6 with no legal move gets no extra roll.
 - If there is no legal move, play passes to the next player.
 
 ### Getting out
@@ -77,7 +77,8 @@ Positions are stored as data (`{ kind: 'track'|'home'|'base'|'center', index }`)
   - You can't move backward into home.
 
 ### Horns and center
-- **On a horn:** a marble can hop horn to horn clockwise, with each pip being one hop.
+- **On a horn:** a marble starting its move on a horn can hop horn to horn clockwise, with each pip being one hop. It can get off partway through the move and walk the remaining pips along the track. For example, with a 5 it can hop 2 horns, then move 3 holes along the track from the horn where it got off.
+- **Passing a horn:** a marble moving along the track that passes over a horn treats it as a normal hole.
 - **No passing your last horn:** a marble can't hop past the horn just before its own arm, because that would pass its home.
 - **Into the center:** a marble on a horn that rolls a **1** may move into the center.
 - **Out of the center:** only a **1** gets a marble out. It can then go to **any** horn, and landing on a marble there kills it.
@@ -88,11 +89,8 @@ Positions are stored as data (`{ kind: 'track'|'home'|'base'|'center', index }`)
 - **Rolling for teammates:** once all of your marbles are home, you keep taking turns, rolling for a teammate. You must pick which teammate **before** rolling.
 - **Winning:** a team wins when all of its marbles are home.
 
-### Still-open questions
-1. **Horns:** can a marble move onto the horns partway through a move? Can it leave them partway through a move? For example, could it hop 2 horns and then walk 3 track holes with a 5? Currently assumed: a marble moves either along the track or horn-to-horn for the whole roll, and horn hops only start from a marble already sitting on a horn.
-2. **Leaving a horn:** after hopping horns, the marble continues along the track from whichever horn it stopped on. Assumed yes.
-3. **Passing horns:** when a marble on the track simply passes over a horn, it is a normal track hole. Assumed yes.
-4. **Wasted 6:** a 6 with no legal move still rolls again. Assumed yes.
+### Still-open question
+1. **Getting on the horns:** can a marble walking along the track land on a horn partway through its move and then hop the rest? Assumed **no**: hopping only starts from a marble already sitting on a horn when the move begins.
 
 ---
 
